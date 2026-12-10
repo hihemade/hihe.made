@@ -1,0 +1,90 @@
+---
+import '../styles/global.css';
+import site from '../data/site.json';
+import { igProfile, zaloLink } from '../lib';
+interface Props { title?: string; description?: string; image?: string }
+const { title, description = site.tagline, image = '/og.png' } = Astro.props;
+const fullTitle = title ? `${title} · ${site.brandName}` : `${site.brandName} · ${site.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const b = site.business;
+---
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={new URL(image, Astro.site)} />
+  <meta property="og:locale" content="vi_VN" />
+</head>
+<body>
+  <slot name="notice" />
+  <header class="site-header">
+    <div class="wrap bar">
+      <a href="/" class="logo" aria-label={`${site.brandName} – trang chủ`}>{site.brandName}</a>
+      <nav aria-label="Chính">
+        <a href="/san-pham/">Sản phẩm</a>
+        <a href="/cau-chuyen/">Câu chuyện</a>
+        <a href="/dat-hang/">Cách đặt hàng</a>
+      </nav>
+    </div>
+  </header>
+  <main><slot /></main>
+  <footer class="site-footer">
+    <div class="wrap cols">
+      <div>
+        <p class="logo">{site.brandName}</p>
+        <p class="muted">{site.tagline}</p>
+        <p class="links">
+          <a href={igProfile()} rel="noopener" target="_blank">Instagram</a>
+          {zaloLink() && <a href={zaloLink()} rel="noopener" target="_blank">Zalo</a>}
+          {site.shopeeShopUrl && <a href={site.shopeeShopUrl} rel="noopener" target="_blank">Shopee</a>}
+        </p>
+      </div>
+      <div>
+        <p><strong>Chính sách</strong></p>
+        <p class="links col">
+          <a href="/chinh-sach/doi-tra/">Đổi trả & bảo hành</a>
+          <a href="/chinh-sach/van-chuyen/">Vận chuyển & thanh toán</a>
+          <a href="/chinh-sach/bao-mat/">Bảo mật thông tin</a>
+        </p>
+      </div>
+      <div class="muted small">
+        <p><strong>Thông tin người bán</strong></p>
+        <p>Chủ cửa hàng: {b.ownerName || '[CẦN THAY]'}<br/>
+        MST/CCCD kinh doanh: {b.taxId || '[CẦN THAY]'}<br/>
+        Địa chỉ: {b.address || '[CẦN THAY]'}<br/>
+        Điện thoại: {b.phone || '[CẦN THAY]'}</p>
+        {b.moitNotifiedUrl && <a href={b.moitNotifiedUrl} rel="noopener" target="_blank">Đã thông báo Bộ Công Thương</a>}
+      </div>
+    </div>
+    <p class="wrap muted small copy">© {new Date().getFullYear()} {site.brandName}</p>
+  </footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script>
+    import '../scripts/order.ts';
+  </script>
+</body>
+</html>
+<style>
+  .site-header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; flex-wrap: wrap; }
+  .logo { font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; text-decoration: none; margin: 0; }
+  nav { display: flex; gap: clamp(12px, 3vw, 28px); font-size: .95rem; }
+  nav a { text-decoration: none; }
+  nav a:hover { color: var(--accent); }
+  .site-footer { border-top: 1px solid var(--line); padding: 48px 0 24px; margin-top: 40px; background: var(--soft); }
+  .cols { display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .links { display: flex; gap: 16px; flex-wrap: wrap; }
+  .links.col { flex-direction: column; gap: 6px; }
+  .small { font-size: .85rem; }
+  .copy { margin-top: 24px; }
+  #toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 40px); opacity: 0; background: var(--ink); color: var(--bg); padding: 12px 20px; border-radius: 999px; font-size: .9rem; transition: .25s; pointer-events: none; max-width: calc(100% - 32px); text-align: center; }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+</style>

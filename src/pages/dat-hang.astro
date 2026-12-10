@@ -1,0 +1,16 @@
+---
+import Page from '../layouts/Page.astro';
+import OrderButtons from '../components/OrderButtons.astro';
+import site from '../data/site.json';
+---
+<Page title="Cách đặt hàng" description="Đặt hàng hihe.made qua Instagram, Zalo hoặc Shopee">
+  <ol>
+    <li>Chọn món ở trang <a href="/san-pham/">Sản phẩm</a> và bấm nút đặt hàng. Mã sản phẩm sẽ được sao chép sẵn.</li>
+    <li>Dán mã vào tin nhắn Instagram hoặc Zalo. hihe xác nhận còn hàng, phí ship và thời gian làm.</li>
+    <li>Chuyển khoản hoặc chọn COD theo <a href="/chinh-sach/van-chuyen/">chính sách thanh toán</a>.</li>
+    <li>hihe làm, đóng gói và gửi ảnh trước khi giao.</li>
+  </ol>
+  <p>Muốn thanh toán qua sàn và dùng mã giảm giá của sàn: mua trên Shopee.</p>
+  <p class="muted">{site.responseTime}</p>
+  <OrderButtons />
+</Page>

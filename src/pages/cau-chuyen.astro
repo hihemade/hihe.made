@@ -1,0 +1,9 @@
+---
+import Page from '../layouts/Page.astro';
+import site from '../data/site.json';
+---
+<Page title="Câu chuyện của hihe" description="Ai làm hihe.made và làm thế nào">
+  {site.story.split('\n').map((l) => <p>{l}</p>)}
+  <h2>Cách hihe làm</h2>
+  {site.process.map((s) => <><h3>{s.title}</h3><p>{s.text}</p></>)}
+</Page>

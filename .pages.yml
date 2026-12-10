@@ -1,0 +1,87 @@
+# Cấu hình giao diện quản trị Pages CMS (app.pagescms.org)
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: products
+    label: Sản phẩm
+    type: collection
+    path: src/content/products
+    filename: "{fields.code}.md"
+    view:
+      fields: [name, code, price, status]
+      primary: name
+      sort: [order, name]
+    fields:
+      - { name: name, label: Tên sản phẩm, type: string, required: true }
+      - { name: code, label: "Mã (vd HH12, không dấu, không trùng)", type: string, required: true }
+      - { name: price, label: Giá bán (đồng), type: number, required: true }
+      - { name: compareAtPrice, label: Giá gốc gạch ngang (bỏ trống nếu không giảm), type: number }
+      - { name: category, label: Danh mục, type: string, required: true }
+      - name: status
+        label: Tình trạng
+        type: select
+        default: available
+        options:
+          values:
+            - { value: available, label: Còn hàng }
+            - { value: preorder, label: Nhận đặt trước }
+            - { value: soldout, label: Hết đợt này }
+      - { name: images, label: "Ảnh (ảnh đầu tiên là ảnh bìa, tỉ lệ 4:5)", type: image, list: true, required: true }
+      - { name: material, label: Chất liệu, type: string }
+      - { name: size, label: Kích thước, type: string }
+      - { name: leadTime, label: Thời gian làm, type: string }
+      - { name: batchSize, label: Số lượng đợt này, type: number }
+      - { name: shopeeUrl, label: Link sản phẩm trên Shopee, type: string }
+      - { name: featured, label: Hiện ở trang chủ, type: boolean, default: false }
+      - { name: order, label: "Thứ tự (số nhỏ hiện trước)", type: number, default: 100 }
+      - { name: sample, label: Sản phẩm mẫu (để tắt), type: boolean, default: false, hidden: true }
+      - { name: body, label: Mô tả, type: text }
+
+  - name: reviews
+    label: Feedback khách
+    type: file
+    path: src/data/reviews.json
+    format: json
+    fields:
+      - name: items
+        label: Feedback
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Tên / nick khách, type: string }
+          - { name: text, label: Nội dung, type: text }
+          - { name: image, label: Ảnh chụp feedback, type: image }
+
+  - name: site
+    label: Thông tin shop
+    type: file
+    path: src/data/site.json
+    format: json
+    fields:
+      - { name: brandName, label: Tên thương hiệu, type: string }
+      - { name: tagline, label: Câu tagline, type: string }
+      - { name: intro, label: Giới thiệu ngắn trang chủ, type: text }
+      - { name: instagramHandle, label: Instagram (không có @), type: string }
+      - { name: zaloPhone, label: Số Zalo, type: string }
+      - { name: shopeeShopUrl, label: Link shop Shopee, type: string }
+      - { name: email, label: Email, type: string }
+      - { name: responseTime, label: Thời gian phản hồi, type: string }
+      - { name: story, label: Câu chuyện thương hiệu, type: text }
+      - name: process
+        label: Quy trình làm
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Tiêu đề, type: string }
+          - { name: text, label: Nội dung, type: text }
+      - name: business
+        label: Thông tin pháp lý người bán
+        type: object
+        fields:
+          - { name: ownerName, label: Họ tên chủ shop / hộ kinh doanh, type: string }
+          - { name: taxId, label: Mã số thuế, type: string }
+          - { name: address, label: Địa chỉ, type: string }
+          - { name: phone, label: Điện thoại, type: string }
+          - { name: moitNotifiedUrl, label: Link xác nhận Bộ Công Thương, type: string }

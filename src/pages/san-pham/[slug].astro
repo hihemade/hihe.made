@@ -1,0 +1,67 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import OrderButtons from '../../components/OrderButtons.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { vnd, statusLabel, igDm } from '../../lib';
+export async function getStaticPaths() {
+  const all = await getCollection('products');
+  return all.map((p) => ({ params: { slug: p.id }, props: { p, all } }));
+}
+const { p, all } = Astro.props;
+const d = p.data;
+const { Content } = await render(p);
+const related = all.filter((x) => x.id !== p.id && x.data.category === d.category).slice(0, 4);
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'Product', name: d.name, sku: d.code,
+  image: d.images.map((i) => new URL(i, Astro.site).href),
+  offers: { '@type': 'Offer', price: d.price, priceCurrency: 'VND',
+    availability: d.status === 'soldout' ? 'https://schema.org/OutOfStock' : d.status === 'preorder' ? 'https://schema.org/PreOrder' : 'https://schema.org/InStock' },
+};
+---
+<Base title={d.name} description={`${d.name} – ${vnd(d.price)}. Handmade bởi hihe.made.`} image={d.images[0]}>
+  <section class="section wrap product">
+    <div class="gallery">
+      {d.images.map((src, i) => <img src={src} alt={`${d.name} – ảnh ${i + 1}`} width="800" height="1000" loading={i ? 'lazy' : 'eager'} />)}
+    </div>
+    <div class="info">
+      <p class="eyebrow"><a href="/san-pham/">Sản phẩm</a> / {d.category}</p>
+      <h1>{d.name}</h1>
+      <p class="price">{vnd(d.price)} {d.compareAtPrice && <s class="muted">{vnd(d.compareAtPrice)}</s>}</p>
+      <p><span class:list={['badge', d.status === 'soldout' && 'badge-soldout']}>{statusLabel[d.status]}</span>
+        {d.batchSize && <span class="muted small"> · Đợt này chỉ làm {d.batchSize} món</span>}</p>
+      <div class="desc"><Content /></div>
+      <dl>
+        <dt>Mã</dt><dd>{d.code}</dd>
+        {d.material && <><dt>Chất liệu</dt><dd>{d.material}</dd></>}
+        {d.size && <><dt>Kích thước</dt><dd>{d.size}</dd></>}
+        {d.leadTime && <><dt>Thời gian làm</dt><dd>{d.leadTime}</dd></>}
+      </dl>
+      <OrderButtons code={d.code} name={d.name} shopeeUrl={d.shopeeUrl} soldout={d.status === 'soldout'} />
+      <p class="muted small assure">Làm tay nên mỗi món có thể khác nhau đôi chút · <a href="/chinh-sach/doi-tra/">Chính sách đổi trả</a></p>
+    </div>
+  </section>
+  <div class="mbar">
+    <span><strong>{vnd(d.price)}</strong><br/><span class="muted small">{statusLabel[d.status]}</span></span>
+    <a class="btn btn-primary" href={igDm()} data-order data-msg={`Chào hihe, mình muốn đặt ${d.code} – ${d.name}`} rel="noopener" target="_blank">{d.status === 'soldout' ? 'Hỏi đợt sau' : 'Đặt ngay'}</a>
+  </div>
+  {related.length > 0 && <section class="wrap"><h2>Có thể bạn cũng thích</h2><div class="grid">{related.map((r) => <ProductCard p={r} />)}</div></section>}
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</Base>
+<style>
+  .product { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(24px, 5vw, 64px); align-items: start; }
+  .gallery { display: grid; gap: 12px; }
+  .gallery img { border-radius: var(--radius); width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+  .info { position: sticky; top: 88px; }
+  .price { font-size: 1.4rem; font-weight: 600; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; margin: 20px 0 24px; padding: 16px 0; border-block: 1px solid var(--line); }
+  dt { color: var(--muted); } dd { margin: 0; }
+  .small { font-size: .85rem; } .assure { margin-top: 16px; }
+  .mbar { display: none; }
+  .gallery:has(img + img) { grid-auto-columns: 85% !important; }
+  @media (max-width: 760px) {
+    .mbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; position: fixed; inset: auto 0 0 0; z-index: 20; padding: 10px 20px calc(10px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); }
+    .gallery img { max-height: 70vh; }
+  }
+  @media (max-width: 760px) { .product { grid-template-columns: 1fr; } .info { position: static; } .gallery { grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; scroll-snap-type: x mandatory; } .gallery img { scroll-snap-align: start; } }
+</style>

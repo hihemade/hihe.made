@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+const rank = { available: 0, preorder: 1, soldout: 2 } as const;
+const all = (await getCollection('products')).sort((a, b) => rank[a.data.status] - rank[b.data.status] || a.data.order - b.data.order);
+const cats = [...new Set(all.map((p) => p.data.category))];
+---
+<Base title="Sản phẩm" description="Tất cả sản phẩm handmade của hihe.made">
+  <section class="section wrap">
+    <h1>Sản phẩm</h1>
+    <p class="muted">Mỗi đợt làm số lượng có hạn. Món hết hàng vẫn đặt trước được cho đợt sau.</p>
+    {cats.map((c) => (
+      <div class="cat">
+        <h2>{c}</h2>
+        <div class="grid">{all.filter((p) => p.data.category === c).map((p) => <ProductCard p={p} />)}</div>
+      </div>
+    ))}
+  </section>
+</Base>
+<style>.cat { margin-top: 48px; } .cat h2 { font-size: 1.5rem; }</style>

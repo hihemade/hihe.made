@@ -1,0 +1,79 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProductCard from '../components/ProductCard.astro';
+import OrderButtons from '../components/OrderButtons.astro';
+import site from '../data/site.json';
+import reviews from '../data/reviews.json';
+import { igProfile } from '../lib';
+const all = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
+const featured = all.filter((p) => p.data.featured).slice(0, 8);
+const hero = featured[0] ?? all[0];
+---
+<Base>
+  <section class="hero wrap">
+    <div class="copy">
+      <p class="eyebrow">handmade · small batch</p>
+      <h1>{site.tagline}</h1>
+      <p class="lead muted">{site.intro}</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="/san-pham/">Xem sản phẩm</a>
+        <a class="btn" href="/dat-hang/">Cách đặt hàng</a>
+      </div>
+    </div>
+    {hero && <img class="hero-img" src={hero.data.images[0]} alt={hero.data.name} width="800" height="1000" />}
+  </section>
+
+  <section class="section wrap">
+    <div class="head"><h2>Đang có ở tiệm</h2><a href="/san-pham/">Xem tất cả →</a></div>
+    <div class="grid">{featured.map((p) => <ProductCard p={p} />)}</div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <p class="eyebrow">Vì sao hihe làm chậm</p>
+      <h2>Mỗi món là một món làm tay</h2>
+      <div class="steps">
+        {site.process.map((s, i) => (
+          <div class="step"><span class="n">0{i + 1}</span><h3>{s.title}</h3><p class="muted">{s.text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <h2>Khách nói gì về hihe</h2>
+    <div class="grid reviews">
+      {reviews.items.map((r) => (
+        <figure class="review">
+          {r.image && <img src={r.image} alt={`Feedback của ${r.name}`} loading="lazy" />}
+          <blockquote>“{r.text}”</blockquote>
+          <figcaption class="muted">— {r.name}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section class="section wrap final">
+    <h2>Cần tư vấn chọn quà?</h2>
+    <p class="muted">{site.responseTime}</p>
+    <OrderButtons />
+    <p><a href={igProfile()} rel="noopener" target="_blank">Theo dõi @{site.instagramHandle} để không lỡ đợt mới</a></p>
+  </section>
+</Base>
+<style>
+  .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(24px, 5vw, 64px); align-items: center; padding: clamp(32px, 6vw, 72px) 0; }
+  .hero-img { border-radius: 200px 200px var(--radius) var(--radius); aspect-ratio: 4/5; object-fit: cover; width: 100%; }
+  .lead { font-size: 1.1rem; max-width: 46ch; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+  @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } .hero-img { order: -1; max-height: 60vh; } }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 24px; }
+  .band { background: var(--soft); border-radius: 48px; margin: 0 12px; }
+  .steps { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 32px; }
+  .n { font-family: var(--font-display); font-size: 2rem; color: var(--accent); }
+  .review { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .review img { border-radius: 14px; margin-bottom: 14px; }
+  blockquote { margin: 0 0 12px; }
+  .final { text-align: center; }
+  .final :global(.order) { justify-content: center; margin: 20px 0; }
+</style>

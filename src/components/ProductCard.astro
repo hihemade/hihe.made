@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { vnd, statusLabel } from '../lib';
+interface Props { p: CollectionEntry<'products'> }
+const { p } = Astro.props;
+const d = p.data;
+---
+<a class="card" href={`/san-pham/${p.id}/`}>
+  <div class="img">
+    <img src={d.images[0]} alt={d.name} loading="lazy" width="800" height="1000" />
+    {d.status !== 'available' && <span class:list={['badge', d.status === 'soldout' && 'badge-soldout']}>{statusLabel[d.status]}</span>}
+  </div>
+  <h3>{d.name}</h3>
+  <p class="price">{vnd(d.price)} {d.compareAtPrice && <s class="muted">{vnd(d.compareAtPrice)}</s>}</p>
+</a>
+<style>
+  .card { text-decoration: none; display: block; }
+  .img { position: relative; border-radius: var(--radius); overflow: hidden; aspect-ratio: 4/5; background: var(--soft); margin-bottom: 12px; }
+  .img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+  .card:hover img { transform: scale(1.04); }
+  .badge { position: absolute; top: 12px; left: 12px; }
+  h3 { font-size: 1.05rem; margin: 0 0 2px; font-family: var(--font-body); font-weight: 600; }
+  .price { margin: 0; }
+</style>
