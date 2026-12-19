@@ -28,4 +28,5 @@ Sửa trong file `src/styles/global.css`, mục `:root`.
 
 ## Cấu trúc kỹ thuật
 Astro, build ra web tĩnh, chạy trên Cloudflare Pages. Không có server, không có database, không thu tiền trên web.
+Cloudflare Pages: build command `npm run build`, output `dist`, Node theo file `.nvmrc`. Khi gắn tên miền riêng, thêm biến môi trường `SITE_URL=https://hihemade.com` trong Cloudflare Pages rồi deploy lại.
 Lệnh: `npm install`, `npm run dev` (chạy thử), `npm run build` (ra thư mục `dist/`).
