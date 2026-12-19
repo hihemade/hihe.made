@@ -25,6 +25,7 @@ const b = site.business;
 </head>
 <body>
   <slot name="notice" />
+  <div class="topstrip" aria-hidden="true"></div>
   <header class="site-header">
     <div class="wrap bar">
       <a href="/" class="logo" aria-label={`${site.brandName} – trang chủ`}>{site.brandName}</a>
@@ -75,11 +76,11 @@ const b = site.business;
 <style>
   .site-header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
   .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; flex-wrap: wrap; }
-  .logo { font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; text-decoration: none; margin: 0; }
+  .logo { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; letter-spacing: .12em; color: var(--muted); text-decoration: none; margin: 0; }
   nav { display: flex; gap: clamp(12px, 3vw, 28px); font-size: .95rem; }
   nav a { text-decoration: none; }
   nav a:hover { color: var(--accent); }
-  .site-footer { border-top: 1px solid var(--line); padding: 48px 0 24px; margin-top: 40px; background: var(--soft); }
+  .site-footer { border-top: 1px solid var(--line); padding: 48px 0 24px; margin-top: 40px; background: var(--olive); }
   .cols { display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
   .links { display: flex; gap: 16px; flex-wrap: wrap; }
   .links.col { flex-direction: column; gap: 6px; }

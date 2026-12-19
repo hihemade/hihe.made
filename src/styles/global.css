@@ -1,23 +1,31 @@
-@import '@fontsource/be-vietnam-pro/vietnamese-400.css';
-@import '@fontsource/be-vietnam-pro/latin-400.css';
-@import '@fontsource/be-vietnam-pro/vietnamese-600.css';
-@import '@fontsource/be-vietnam-pro/latin-600.css';
-@import '@fontsource/baloo-2/vietnamese-600.css';
-@import '@fontsource/baloo-2/latin-600.css';
+@import '@fontsource/bai-jamjuree/vietnamese-400.css';
+@import '@fontsource/bai-jamjuree/latin-400.css';
+@import '@fontsource/bai-jamjuree/vietnamese-600.css';
+@import '@fontsource/bai-jamjuree/latin-600.css';
+@import '@fontsource/bai-jamjuree/vietnamese-700.css';
+@import '@fontsource/bai-jamjuree/latin-700.css';
 
-/* Brand tokens: đổi tại đây khi có màu/font chính thức */
+/* Brand tokens: lấy đúng từ site Wix hihemade (12/2026) */
 :root {
-  --bg: #fff8f1;
+  --butter: #fffdc3;   /* nền chính */
+  --lavender: #d2c2e9; /* khối sản phẩm */
+  --sky: #acd8e6;      /* khối phụ */
+  --olive: #e8e59b;    /* chân trang */
+  --lime: #bada55;     /* dải nhấn trên cùng */
+  --rose: #f3a8c6;     /* hồng banner */
+  --pink: #faaeff;     /* nút, điểm nhấn */
+  --red: #e1505b;      /* chữ tiêu đề banner */
+  --bg: var(--butter);
   --surface: #ffffff;
-  --soft: #f8e9df;
-  --ink: #4a3a33;
-  --muted: #8a776d;
-  --accent: #e39a8f;
-  --accent-ink: #ffffff;
-  --line: #eedcd0;
+  --soft: var(--lavender);
+  --ink: #403f2b;
+  --muted: #666460;
+  --accent: var(--pink);
+  --accent-ink: #403f2b;
+  --line: rgba(64, 63, 43, .18);
   --radius: 22px;
-  --font-body: 'Be Vietnam Pro', system-ui, sans-serif;
-  --font-display: 'Baloo 2', 'Be Vietnam Pro', sans-serif;
+  --font-body: 'Bai Jamjuree', system-ui, sans-serif;
+  --font-display: 'Bai Jamjuree', system-ui, sans-serif;
   --wrap: 1120px;
 }
 *,*::before,*::after { box-sizing: border-box; }
@@ -25,7 +33,7 @@ html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.65 var(--font-body); }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
-h1,h2,h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.01em; }
+h1,h2,h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.01em; }
 h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); }
 h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); }
 h3 { font-size: 1.2rem; }
@@ -47,3 +55,7 @@ p { margin: 0 0 1em; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 @media (max-width:760px){ body:has(.mbar) .site-footer{ padding-bottom: 96px; } }
+
+.topstrip { background: var(--lime); height: 10px; }
+.band-sky { background: var(--sky); }
+h1 .hl, h2 .hl { color: var(--red); }

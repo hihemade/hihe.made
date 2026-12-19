@@ -11,8 +11,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@fontsource/baloo-2": "^5.3.1",
-    "@fontsource/be-vietnam-pro": "^5.3.1",
+    "@fontsource/bai-jamjuree": "^5.3.1",
     "astro": "^7.4.14"
   },
   "private": true,
