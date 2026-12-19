@@ -1,7 +1,7 @@
 # hihe.made – Hướng dẫn vận hành website
 
 ## Thêm sản phẩm mới (khoảng 3 phút, không cần code)
-1. Vào https://app.pagescms.org, đăng nhập bằng GitHub, chọn repo `hihe-made`.
+1. Vào https://app.pagescms.org, đăng nhập bằng GitHub, chọn repo `hihe.made`.
 2. Chọn **Sản phẩm**, bấm **Add an entry**.
 3. Điền tên, mã (vd `HH12`, không trùng), giá, danh mục, tình trạng. Tải ảnh lên theo tỉ lệ 4:5, ảnh đầu tiên là ảnh bìa, nên dưới 500KB mỗi ảnh.
 4. Thêm **Phân loại** (màu · size) với giá giống Shopee, lấy giá chưa gạch. Phân loại nào Shopee hết hàng thì tick **Hết hàng**. Có từ 2 phân loại trở lên thì tick **Hiện chữ 'Giá từ'** và điền ô **Giá bán** bằng giá thấp nhất.
