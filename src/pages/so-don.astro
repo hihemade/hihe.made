@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+import { igDm, zaloLink } from '../lib';
+const zalo = zaloLink();
+---
+<Base title="Sổ đơn" description="Sổ đơn của bạn tại hihe.made">
+  <section class="page">
+    <div class="wrap">
+      <div class="panel">
+        <span class="tag">✿ Sổ đơn của bạn</span>
+        <div id="book-empty" class="empty">
+          <p>Sổ đơn đang trống. Chọn vài em bé xinh xắn nhé ♡</p>
+          <a href="/san-pham/" class="btn-ink inline">Xem sản phẩm →</a>
+        </div>
+        <ul id="book-list" class="list"></ul>
+        <div id="book-summary" class="summary" hidden>
+          <p class="total">Tạm tính: <strong id="book-total">0đ</strong> <span class="muted">(chưa gồm phí ship)</span></p>
+          <p class="muted small">Nội dung đơn sẽ được sao chép sẵn. Bạn chỉ cần dán vào tin nhắn, hihe xác nhận còn hàng, phí ship và thời gian làm.</p>
+          <pre id="book-message" class="msg"></pre>
+          <div class="send">
+            <a class="btn-ink" href={igDm()} data-order rel="noopener" target="_blank">Gửi sổ đơn qua Instagram</a>
+            {zalo && <a class="btn-ink alt" href={zalo} data-order rel="noopener" target="_blank">Gửi sổ đơn qua Zalo</a>}
+          </div>
+          <p class="muted small">Sổ đơn chỉ lưu trên máy của bạn. Website không thu thập thông tin cá nhân. Muốn dùng mã giảm giá của sàn: mua tại <a href={site.shopeeShopUrl} rel="noopener" target="_blank">Shopee hihe.made</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .page { background: var(--lavender); padding: 24px 0 64px; min-height: 60vh; }
+  .empty { padding: 32px 0 8px; }
+  .inline { width: auto; }
+  .list { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; }
+  .list :global(.book-row) { display: grid; grid-template-columns: 72px 1fr auto auto; gap: 14px; align-items: center; background: #fff; border: 1px solid rgba(64,63,43,.16); border-radius: 18px; padding: 10px 14px 10px 10px; }
+  .list :global(img) { width: 72px; height: 90px; object-fit: cover; border-radius: 12px; }
+  .list :global(.book-info) { display: grid; gap: 2px; }
+  .list :global(.book-name) { font-weight: 600; text-decoration: none; }
+  .list :global(.book-variant) { font-size: .85rem; color: var(--muted); }
+  .list :global(.book-price) { font-size: .9rem; }
+  .list :global(.book-qty) { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(64,63,43,.25); border-radius: 999px; padding: 2px; }
+  .list :global(.qbtn) { width: 30px; height: 30px; border-radius: 999px; border: 0; background: var(--butter); font-size: 1.1rem; cursor: pointer; color: var(--ink); }
+  .list :global(.qn) { min-width: 18px; text-align: center; font-weight: 600; }
+  .list :global(.book-rm) { border: 0; background: none; color: var(--muted); text-decoration: underline; cursor: pointer; font: inherit; font-size: .85rem; }
+  @media (max-width: 560px) { .list :global(.book-row) { grid-template-columns: 64px 1fr; } .list :global(.book-qty) { grid-column: 2; justify-self: start; } .list :global(.book-rm) { grid-column: 2; justify-self: start; } }
+  .summary { margin-top: 20px; }
+  .total { font-size: 1.15rem; }
+  .small { font-size: .85rem; }
+  .msg { white-space: pre-wrap; font: .9rem/1.6 var(--font-body); background: var(--butter); border: 1px dashed rgba(64,63,43,.3); border-radius: 16px; padding: 14px; }
+  .send { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+  .btn-ink.alt { background: #0068ff; }
+  @media (max-width: 560px) { .send { grid-template-columns: 1fr; } }
+</style>

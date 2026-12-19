@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+interface Props { current?: string }
+const { current } = Astro.props;
+const all = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
+---
+<nav class="chips" aria-label="Sản phẩm">
+  <a href="/san-pham/" class:list={['chip', !current && 'on']}>Tất cả</a>
+  {all.map((p) => <a href={`/san-pham/${p.id}/`} class:list={['chip', current === p.id && 'on']}>{p.data.name}</a>)}
+</nav>

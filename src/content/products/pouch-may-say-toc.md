@@ -2,6 +2,7 @@
 name: "Pouch/Cover bag đựng máy sấy tóc, máy tạo kiểu tóc"
 code: "HH-PMS"
 price: 375000
+summary: "Túi chần bông 2cm chống sốc cho máy Dyson, máy sấy, máy tạo kiểu kèm phụ kiện."
 category: "Thúng & pouch"
 status: available
 images:
@@ -32,7 +33,7 @@ variants:
   - { name: "hồng · Máy sấy thường", price: 480000, soldout: true }
   - { name: "tím sao · Máy sấy thường", price: 395000 }
   - { name: "vàng sao · Máy sấy thường", price: 375000 }
-  - { name: "xanh dương · Máy sấy thường", price: 480000 }
+  - { name: "xanh dương · Máy sấy thường", price: 480000, low: true }
   - { name: "xanh lá · Máy sấy thường", price: 480000 }
   - { name: "xanh mint · Máy sấy thường", price: 480000 }
   - { name: "đỏ · Máy sấy thường", price: 480000, soldout: true }
@@ -45,7 +46,7 @@ variants:
   - { name: "vàng sao · Tiêu chuẩn (Dyson)", price: 480000 }
   - { name: "xanh dương · Tiêu chuẩn (Dyson)", price: 480000, soldout: true }
   - { name: "xanh lá · Tiêu chuẩn (Dyson)", price: 450000 }
-  - { name: "xanh mint · Tiêu chuẩn (Dyson)", price: 480000 }
+  - { name: "xanh mint · Tiêu chuẩn (Dyson)", price: 480000, low: true }
   - { name: "đỏ · Tiêu chuẩn (Dyson)", price: 480000, soldout: true }
 ---
 Túi đựng chuyên dụng cho máy Dyson và các dòng máy sấy - máy tạo kiểu có nhiều đầu phụ kiện. Thiết kế gọn gàng, bảo vệ tối đa, tiện mang theo khi đi du lịch hoặc cất giữ tại nhà.

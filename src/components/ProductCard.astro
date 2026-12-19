@@ -5,25 +5,42 @@ interface Props { p: CollectionEntry<'products'> }
 const { p } = Astro.props;
 const d = p.data;
 const ribbon = d.status !== 'available' ? statusLabel[d.status] : d.ribbon;
+const href = `/san-pham/${p.id}/`;
+const n = d.variants.length;
+const allOut = n > 0 && d.variants.every((v) => v.soldout);
 ---
-<a class="card" href={`/san-pham/${p.id}/`}>
-  <div class="img">
+<article class="card">
+  <a href={href} class="img scallop">
     <img src={d.images[0]} alt={d.name} loading="lazy" width="1080" height="1350" />
     {ribbon && <span class="ribbon">{ribbon}</span>}
+  </a>
+  <div class="body">
+    <h3><a href={href}>{d.name}</a></h3>
+    {d.summary && <p class="sum">{d.summary}</p>}
+    <p class="price">
+      {d.compareAtPrice && <s>{vnd(d.compareAtPrice)}</s>}
+      {d.price ? <span>{d.priceFrom ? 'Giá từ ' : ''}<strong>{vnd(d.price)}</strong></span> : <span>Nhắn hihe báo giá</span>}
+    </p>
+    <div class="foot">
+      {n > 0 && <span class="count">✿ {n} lựa chọn</span>}
+      <a href={href} class="more">{allOut ? 'Đặt đợt sau →' : 'Xem chi tiết →'}</a>
+    </div>
   </div>
-  <h3>{d.name}</h3>
-  <p class="price">
-    {d.compareAtPrice && <s>{vnd(d.compareAtPrice)}</s>}
-    {d.price ? <span>{d.priceFrom && 'từ '}{vnd(d.price)}</span> : <span>Nhắn hihe báo giá</span>}
-  </p>
-</a>
+</article>
 <style>
-  .card { text-decoration: none; display: block; text-align: center; color: var(--ink); }
-  .img { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 4/5.3; background: #fff; margin-bottom: 14px; }
+  .card { background: rgba(255,255,255,.75); border: 1px solid rgba(64,63,43,.2); border-radius: 22px; padding: 10px 10px 14px; display: flex; flex-direction: column; color: var(--ink); }
+  .img { position: relative; display: block; aspect-ratio: 1; overflow: hidden; background: #fff; }
   .img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
-  .card:hover img { transform: scale(1.04); }
-  .ribbon { position: absolute; top: 10px; left: 10px; background: var(--ink); color: #fff; font-size: .78rem; padding: 2px 10px; border-radius: 999px; }
-  h3 { font-size: 1.05rem; font-weight: 400; margin: 0 0 4px; line-height: 1.35; }
-  .price { margin: 0; font-size: .9rem; display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
-  s { opacity: .7; }
+  .card:hover .img img { transform: scale(1.04); }
+  .ribbon { position: absolute; top: 16px; left: 10px; background: var(--ink); color: #fff; font-size: .74rem; padding: 2px 10px; border-radius: 999px; }
+  .body { padding: 10px 4px 0; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  h3 { font-size: 1.02rem; font-weight: 700; margin: 0; line-height: 1.3; }
+  h3 a { text-decoration: none; }
+  .sum { font-size: .84rem; color: var(--muted); margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .price { margin: 0; font-size: .86rem; display: flex; gap: 6px; flex-wrap: wrap; color: var(--muted); }
+  .price strong { color: var(--ink); }
+  .foot { margin-top: auto; padding-top: 10px; border-top: 1px dashed rgba(64,63,43,.25); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .count { font-size: .76rem; background: #fde6ef; color: #b0475f; padding: 3px 10px; border-radius: 999px; }
+  .more { font-size: .8rem; font-weight: 600; background: var(--ink); color: #fff; text-decoration: none; padding: 5px 12px; border-radius: 999px; }
+  @media (max-width: 520px) { .foot { flex-direction: column; align-items: stretch; text-align: center; } }
 </style>

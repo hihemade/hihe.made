@@ -2,6 +2,7 @@
 name: "Túi bảo vệ Ipád/Láptop (Ipád/Láptop case)"
 code: "HH-TBV"
 price: 265000
+summary: "Túi chống sốc kate cotton cho laptop 13–16 inch và iPad, có may size riêng."
 category: "Túi"
 status: available
 images:
@@ -19,7 +20,7 @@ variants:
   - { name: "New - sọc hồng · 13-14 inch", price: 265000 }
   - { name: "New - sọc xanh lá · 13-14 inch", price: 265000 }
   - { name: "hồng · 13-14 inch", price: 320000, soldout: true }
-  - { name: "vàng · 13-14 inch", price: 320000 }
+  - { name: "vàng · 13-14 inch", price: 320000, low: true }
   - { name: "xanh dương · 13-14 inch", price: 320000 }
   - { name: "xanh lá · 13-14 inch", price: 320000 }
   - { name: "New - chấm bi hồng · 15-16 inch", price: 288000, soldout: true }

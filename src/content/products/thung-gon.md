@@ -3,6 +3,7 @@ name: "thúng gòn"
 code: "HH-TG"
 price: 169000
 ribbon: "Món quà hoàn hảo!"
+summary: "Thúng chần bông gòn 3 size, đựng makeup, skincare, bút viết gọn gàng."
 category: "Thúng & pouch"
 status: available
 images:

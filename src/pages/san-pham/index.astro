@@ -2,20 +2,24 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ProductCard from '../../components/ProductCard.astro';
-const rank = { available: 0, preorder: 1, soldout: 2 } as const;
-const all = (await getCollection('products')).sort((a, b) => rank[a.data.status] - rank[b.data.status] || a.data.order - b.data.order);
-const cats = [...new Set(all.map((p) => p.data.category))];
+import CategoryChips from '../../components/CategoryChips.astro';
+const all = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
 ---
-<Base title="Sản phẩm" description="Tất cả sản phẩm handmade của hihe.made">
-  <section class="section wrap">
-    <h1>Sản phẩm</h1>
-    <p class="muted">Mỗi đợt làm số lượng có hạn. Món hết hàng vẫn đặt trước được cho đợt sau.</p>
-    {cats.map((c) => (
-      <div class="cat">
-        <h2>{c}</h2>
-        <div class="grid">{all.filter((p) => p.data.category === c).map((p) => <ProductCard p={p} />)}</div>
+<Base title="Sản phẩm" description="Tất cả sản phẩm may thủ công của hihe.made">
+  <section class="page">
+    <div class="wrap">
+      <CategoryChips />
+      <div class="panel">
+        <span class="tag">✿ Danh mục sản phẩm</span>
+        <p class="muted lead">Mỗi em bé được hihe may thủ công theo đợt. Chọn món, bấm <strong>Thêm vào sổ</strong>, rồi gửi sổ đơn qua Instagram hoặc Zalo là xong.</p>
+        <div class="grid4">{all.map((p) => <ProductCard p={p} />)}</div>
       </div>
-    ))}
+    </div>
   </section>
 </Base>
-<style>.cat { margin-top: 48px; } .cat h2 { font-size: 1.5rem; }</style>
+<style>
+  .page { background: var(--lavender); padding: 24px 0 64px; }
+  .lead { margin: 14px 0 24px; }
+  .grid4 { display: grid; gap: clamp(12px, 2vw, 22px); grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 900px) { .grid4 { grid-template-columns: repeat(2, 1fr); } }
+</style>
