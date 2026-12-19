@@ -1,0 +1,9 @@
+// Cấu hình Cloudflare Workers: phục vụ web tĩnh từ thư mục dist (build bằng `npm run build`)
+{
+  "name": "hihe-made",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
