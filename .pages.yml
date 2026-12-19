@@ -18,6 +18,18 @@ content:
       - { name: code, label: "Mã (vd HH12, không dấu, không trùng)", type: string, required: true }
       - { name: price, label: Giá bán (đồng), type: number, required: true }
       - { name: compareAtPrice, label: Giá gốc gạch ngang (bỏ trống nếu không giảm), type: number }
+      - { name: priceFrom, label: "Hiện chữ 'Giá từ' (khi có nhiều phân loại)", type: boolean, default: false }
+      - name: variants
+        label: Phân loại (màu / size) – giá lấy theo Shopee, giá chưa gạch
+        type: object
+        list: true
+        fields:
+          - { name: name, label: "Tên phân loại (vd: hồng · anh giữa)", type: string, required: true }
+          - { name: price, label: Giá (đồng), type: number, required: true }
+          - { name: soldout, label: Hết hàng, type: boolean, default: false }
+          - { name: low, label: Sắp hết, type: boolean, default: false }
+      - { name: ribbon, label: "Nhãn góc ảnh (vd: Bán chạy nhất)", type: string }
+      - { name: summary, label: Mô tả 1 dòng trên thẻ sản phẩm, type: string }
       - { name: category, label: Danh mục, type: string, required: true }
       - name: status
         label: Tình trạng
