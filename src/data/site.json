@@ -1,17 +1,26 @@
 {
   "brandName": "hihe.made",
-  "tagline": "Đồ handmade nhỏ xinh, làm chậm từng món",
-  "intro": "[CẦN THAY] Mô tả ngắn 1–2 câu về hihe.made: làm gì, cho ai, khác biệt ở đâu.",
+  "tagline": "high on cuteness",
+  "intro": "hihe may thủ công từng em bé bằng cả trái tim của má mi",
   "instagramHandle": "hihe.made",
   "zaloPhone": "",
-  "shopeeShopUrl": "",
+  "shopeeShopUrl": "https://shopee.vn/hihe.made",
   "email": "",
   "responseTime": "Phản hồi tin nhắn trong 2 giờ (9h–21h)",
   "story": "[CẦN THAY] Câu chuyện thương hiệu 5–10 dòng: ai làm, vì sao bắt đầu, làm thế nào.",
   "process": [
-    { "title": "Chọn chất liệu", "text": "[CẦN THAY] Chất liệu bạn dùng và vì sao." },
-    { "title": "Làm tay từng món", "text": "[CẦN THAY] Mỗi món mất bao lâu, ai làm." },
-    { "title": "Đóng gói chỉn chu", "text": "[CẦN THAY] Bao bì, thiệp, quà kèm." }
+    {
+      "title": "Chọn chất liệu",
+      "text": "[CẦN THAY] Chất liệu bạn dùng và vì sao."
+    },
+    {
+      "title": "Làm tay từng món",
+      "text": "[CẦN THAY] Mỗi món mất bao lâu, ai làm."
+    },
+    {
+      "title": "Đóng gói chỉn chu",
+      "text": "[CẦN THAY] Bao bì, thiệp, quà kèm."
+    }
   ],
   "business": {
     "ownerName": "",
@@ -19,5 +28,25 @@
     "address": "",
     "phone": "",
     "moitNotifiedUrl": ""
-  }
+  },
+  "announcement": [
+    "✧ khám phá những điều ngớ ngẩn, xinh xắn từ vải",
+    "hihe may thủ công từng em bé bằng cả trái tim của má mi ✧"
+  ],
+  "banner": {
+    "image": "/images/brand/banner.jpg",
+    "alt": "hihe made – high on cuteness",
+    "title": "daily essentials",
+    "cta": "Xem thêm",
+    "href": "/san-pham/"
+  },
+  "productsTitle": "☆ sản phẩm cute ☆",
+  "feature": {
+    "title": "☆ mới mới mới ★",
+    "text": "✸ Thúng gòn xinh xắn ❅",
+    "cta": "Thông tin",
+    "href": "/san-pham/thung-gon/",
+    "image": "/images/products/thung-gon-1.jpg"
+  },
+  "followTitle": "Theo dõi chúng mình"
 }

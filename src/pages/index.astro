@@ -2,81 +2,75 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
-import OrderButtons from '../components/OrderButtons.astro';
 import site from '../data/site.json';
-import reviews from '../data/reviews.json';
 import { igProfile } from '../lib';
 const all = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
 const featured = all.filter((p) => p.data.featured).slice(0, 8);
-const hero = featured[0] ?? all[0];
+const gallery = all.flatMap((p) => p.data.images.slice(0, 3).map((src) => ({ src, href: `/san-pham/${p.id}/`, name: p.data.name }))).slice(0, 8);
+const bn = site.banner, ft = site.feature;
 ---
 <Base>
-  <section class="hero wrap">
-    <div class="copy">
-      <p class="eyebrow">handmade · small batch</p>
-      <h1><span class="hl">hihe made</span><br/>high on cuteness</h1>
-      <p class="lead">{site.tagline}</p>
-      <p class="lead muted">{site.intro}</p>
-      <div class="cta">
-        <a class="btn btn-primary" href="/san-pham/">Xem sản phẩm</a>
-        <a class="btn" href="/dat-hang/">Cách đặt hàng</a>
-      </div>
+  <section class="banner">
+    <img src={bn.image} alt={bn.alt} width="1664" height="832" />
+    <div class="overlay">
+      <a class="btn-white" href={bn.href}>{bn.cta}</a>
     </div>
-    {hero && <img class="hero-img" src={hero.data.images[0]} alt={hero.data.name} width="800" height="1000" />}
   </section>
 
-  <section class="section wrap">
-    <div class="head"><h2>Đang có ở tiệm</h2><a href="/san-pham/">Xem tất cả →</a></div>
-    <div class="grid">{featured.map((p) => <ProductCard p={p} />)}</div>
-  </section>
-
-  <section class="section band">
+  <section class="products">
     <div class="wrap">
-      <p class="eyebrow">Vì sao hihe làm chậm</p>
-      <h2>Mỗi món là một món làm tay</h2>
-      <div class="steps">
-        {site.process.map((s, i) => (
-          <div class="step"><span class="n">0{i + 1}</span><h3>{s.title}</h3><p class="muted">{s.text}</p></div>
-        ))}
+      <h2 class="display">{site.productsTitle}</h2>
+      <div class="pgrid">{featured.map((p) => <ProductCard p={p} />)}</div>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="wrap fgrid">
+      <div class="ftext">
+        <h2 class="display dark">{ft.title}</h2>
+        <p>{ft.text}</p>
+        <a class="btn-dark" href={ft.href}>{ft.cta}</a>
+      </div>
+      <a href={ft.href} class="fimg"><img src={ft.image} alt={ft.text} loading="lazy" width="1080" height="1350" /></a>
+    </div>
+  </section>
+
+  <div class="strip" aria-hidden="true"></div>
+
+  <section class="follow">
+    <div class="wrap">
+      <h2>{site.followTitle}</h2>
+      <a class="handle" href={igProfile()} rel="noopener" target="_blank">@{site.instagramHandle}</a>
+      <div class="ig">
+        {gallery.map((g) => <a href={g.href}><img src={g.src} alt={g.name} loading="lazy" width="1080" height="1350" /></a>)}
       </div>
     </div>
-  </section>
-
-  <section class="section band-sky">
-   <div class="wrap">
-    <h2>Khách nói gì về hihe</h2>
-    <div class="grid reviews">
-      {reviews.items.map((r) => (
-        <figure class="review">
-          {r.image && <img src={r.image} alt={`Feedback của ${r.name}`} loading="lazy" />}
-          <blockquote>“{r.text}”</blockquote>
-          <figcaption class="muted">— {r.name}</figcaption>
-        </figure>
-      ))}
-    </div>
-   </div>
-  </section>
-
-  <section class="section wrap final">
-    <h2>Cần tư vấn chọn quà?</h2>
-    <p class="muted">{site.responseTime}</p>
-    <OrderButtons />
-    <p><a href={igProfile()} rel="noopener" target="_blank">Theo dõi @{site.instagramHandle} để không lỡ đợt mới</a></p>
   </section>
 </Base>
 <style>
-  .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(24px, 5vw, 64px); align-items: center; padding: clamp(32px, 6vw, 72px) 0; }
-  .hero-img { border-radius: 200px 200px var(--radius) var(--radius); aspect-ratio: 4/5; object-fit: cover; width: 100%; }
-  .lead { font-size: 1.1rem; max-width: 46ch; }
-  .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
-  @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } .hero-img { order: -1; max-height: 60vh; } }
-  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 24px; }
-  .band { background: var(--lavender); border-radius: 48px; margin: 0 12px; }
-  .steps { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 32px; }
-  .n { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--red); }
-  .review { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
-  .review img { border-radius: 14px; margin-bottom: 14px; }
-  blockquote { margin: 0 0 12px; }
-  .final { text-align: center; }
-  .final :global(.order) { justify-content: center; margin: 20px 0; }
+  .banner { position: relative; background: var(--rose); }
+  .banner img { width: 100%; height: clamp(280px, 45vw, 560px); object-fit: cover; }
+  .overlay { position: absolute; inset: auto 0 5% 0; text-align: center; }
+  .bn-title { color: var(--butter); font-weight: 300; font-size: clamp(2rem, 5vw, 4rem); margin: 0 0 4px; line-height: 1; text-shadow: 0 1px 8px rgba(0,0,0,.12); }
+  .btn-white, .btn-dark { display: inline-block; text-decoration: none; padding: .55em 1.6em; border-radius: 999px; font-size: .95rem; }
+  .btn-white { background: #fff; color: var(--ink); }
+  .btn-dark { background: var(--ink); color: #fff; }
+  .btn-white:hover, .btn-dark:hover { opacity: .85; }
+  .display { font-weight: 300; font-size: clamp(2.4rem, 7vw, 5.6rem); color: #fff; text-align: center; margin: 0 0 40px; line-height: 1.1; }
+  .display.dark { color: var(--ink); text-align: left; font-size: clamp(2.2rem, 5vw, 4rem); margin-bottom: 20px; }
+  .products { background: var(--lavender); padding: clamp(32px, 5vw, 56px) 0 clamp(48px, 6vw, 72px); }
+  .pgrid { display: grid; gap: clamp(16px, 3vw, 40px); grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 900px) { .pgrid { grid-template-columns: repeat(2, 1fr); } }
+  .feature { background: var(--sky); padding: clamp(48px, 6vw, 64px) 0; }
+  .fgrid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
+  .ftext p { font-size: 1.05rem; margin-bottom: 28px; }
+  .fimg img { border-radius: 20px; width: 100%; aspect-ratio: 1.13/1; object-fit: cover; }
+  @media (max-width: 760px) { .fgrid { grid-template-columns: 1fr; } .display.dark { text-align: center; } .ftext { text-align: center; } }
+  .strip { background: var(--butter); height: 96px; }
+  .follow { background: var(--olive); padding: 48px 0 80px; text-align: center; }
+  .follow h2 { color: var(--red); font-weight: 700; font-size: clamp(1.4rem, 2.6vw, 2rem); margin: 0; }
+  .handle { display: inline-block; color: var(--pink); font-weight: 300; font-size: clamp(2.4rem, 5vw, 4rem); text-decoration: none; line-height: 1.2; margin-bottom: 36px; }
+  .ig { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .ig img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+  @media (max-width: 760px) { .ig { grid-template-columns: repeat(2, 1fr); } }
 </style>

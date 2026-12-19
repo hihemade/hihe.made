@@ -4,21 +4,26 @@ import { vnd, statusLabel } from '../lib';
 interface Props { p: CollectionEntry<'products'> }
 const { p } = Astro.props;
 const d = p.data;
+const ribbon = d.status !== 'available' ? statusLabel[d.status] : d.ribbon;
 ---
 <a class="card" href={`/san-pham/${p.id}/`}>
   <div class="img">
-    <img src={d.images[0]} alt={d.name} loading="lazy" width="800" height="1000" />
-    {d.status !== 'available' && <span class:list={['badge', d.status === 'soldout' && 'badge-soldout']}>{statusLabel[d.status]}</span>}
+    <img src={d.images[0]} alt={d.name} loading="lazy" width="1080" height="1350" />
+    {ribbon && <span class="ribbon">{ribbon}</span>}
   </div>
   <h3>{d.name}</h3>
-  <p class="price">{vnd(d.price)} {d.compareAtPrice && <s class="muted">{vnd(d.compareAtPrice)}</s>}</p>
+  <p class="price">
+    {d.compareAtPrice && <s>{vnd(d.compareAtPrice)}</s>}
+    {d.price ? <span>{d.priceFrom && 'từ '}{vnd(d.price)}</span> : <span>Nhắn hihe báo giá</span>}
+  </p>
 </a>
 <style>
-  .card { text-decoration: none; display: block; }
-  .img { position: relative; border-radius: var(--radius); overflow: hidden; aspect-ratio: 4/5; background: var(--soft); margin-bottom: 12px; }
+  .card { text-decoration: none; display: block; text-align: center; color: var(--ink); }
+  .img { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 4/5.3; background: #fff; margin-bottom: 14px; }
   .img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
   .card:hover img { transform: scale(1.04); }
-  .badge { position: absolute; top: 12px; left: 12px; }
-  h3 { font-size: 1.05rem; margin: 0 0 2px; font-family: var(--font-body); font-weight: 600; }
-  .price { margin: 0; }
+  .ribbon { position: absolute; top: 10px; left: 10px; background: var(--ink); color: #fff; font-size: .78rem; padding: 2px 10px; border-radius: 999px; }
+  h3 { font-size: 1.05rem; font-weight: 400; margin: 0 0 4px; line-height: 1.35; }
+  .price { margin: 0; font-size: .9rem; display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+  s { opacity: .7; }
 </style>

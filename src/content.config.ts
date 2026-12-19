@@ -6,7 +6,10 @@ const products = defineCollection({
   schema: z.object({
     name: z.string(),
     code: z.string(),
-    price: z.number(),
+    price: z.number(), // 0 = chưa có giá, hiện "Nhắn hihe báo giá"
+    priceFrom: z.boolean().default(false),
+    variants: z.array(z.object({ name: z.string(), price: z.number(), compareAtPrice: z.number().optional(), soldout: z.boolean().default(false) })).default([]),
+    ribbon: z.string().optional(),
     compareAtPrice: z.number().optional(),
     category: z.string().default('Khác'),
     status: z.enum(['available', 'preorder', 'soldout']).default('available'),
